@@ -1,0 +1,10 @@
+.git
+node_modules
+data
+.env
+.env.*
+work
+outputs
+*.tar
+*.tar.gz
+*.zip

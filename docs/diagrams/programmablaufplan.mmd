@@ -1,0 +1,23 @@
+flowchart TD
+  A["Konfiguration und gespeicherte Queues laden"]
+  B["Discord-Bot und Webdashboard starten"]
+  C["Slash-Befehl oder Dashboard-Aktion"]
+  D{"Identität, Server- und Kanalzugriff gültig?"}
+  E["Zugriff ablehnen und Fehler anzeigen"]
+  F["Quelle prüfen und Titel zur Guild-Queue hinzufügen"]
+  G{"Sprachverbindung aktiv?"}
+  H["Queue speichern und auf Join / Play warten"]
+  I["Audio mit yt-dlp / FFmpeg aufbereiten und senden"]
+  J["Queue aktualisieren und Dashboard informieren"]
+  A --> B
+  B --> C
+  C --> D
+  D -->|"Nein"| E
+  D -->|"Ja"| F
+  E -->|"Nächste Aktion"| C
+  F --> G
+  G -->|"Nein"| H
+  G -->|"Ja"| I
+  H -->|"Join / Play"| C
+  I -->|"Ende / Fehler / Steuerung"| J
+  J -->|"Weitere Aktionen"| C

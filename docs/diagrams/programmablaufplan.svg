@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1420" viewBox="0 0 1200 1420" role="img" aria-labelledby="title desc"><title id="title">sK Frequenz</title><desc id="desc">Vereinfachter Hauptablauf für Discord-Musik. Die optionale TeamSpeak-Bridge und persönliche Playlists sind ergänzende Wege; Queuing startet die Wiedergabe nicht ohne aktive Sprachverbindung.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#617780"/></marker></defs>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#17343e}.edge{fill:none;stroke:#617780;stroke-width:1.6;marker-end:url(#arrow)}.label{font-size:13px;paint-order:stroke;stroke:#f3f6f7;stroke-width:5px;stroke-linejoin:round}</style>
+<rect width="1200" height="1420" fill="#f3f6f7"/><text x="60" y="55" font-size="14" letter-spacing="3">ITspLiX · PROGRAMMABLAUFPLAN</text><text x="60" y="106" font-size="32" font-weight="700">sK Frequenz</text>
+<rect x="440.0" y="167.0" width="320" height="86" rx="12" fill="white" stroke="#9bb1b9"/>
+<path class="edge" d="M600 253.0V282.5H600V312.0"/>
+<path class="edge" d="M600 398.0V427.5H600V457.0"/>
+<path class="edge" d="M600 543.0V569.0H600V595.0"/>
+<path class="edge" d="M600 695.0V721.0H230V747.0"/>
+<text x="423.0" y="715.0" text-anchor="start" class="label">Nein</text>
+<path class="edge" d="M600 695.0V721.0H970V747.0"/>
+<text x="793.0" y="715.0" text-anchor="start" class="label">Ja</text>
+<path class="edge" d="M70.0 790H35V500H440.0"/>
+<text x="40" y="645.0" text-anchor="start" class="label">Nächste Aktion</text>
+<path class="edge" d="M970 833.0V859.0H970V885.0"/>
+<path class="edge" d="M970 985.0V1011.0H230V1037.0"/>
+<text x="608.0" y="1005.0" text-anchor="start" class="label">Nein</text>
+<path class="edge" d="M970 985.0V1011.0H970V1037.0"/>
+<text x="978.0" y="1005.0" text-anchor="start" class="label">Ja</text>
+<path class="edge" d="M70.0 1080H35V500H440.0"/>
+<text x="40" y="790.0" text-anchor="start" class="label">Join / Play</text>
+<path class="edge" d="M970 1123.0V1152.5H600V1182.0"/>
+<text x="793.0" y="1146.5" text-anchor="start" class="label">Ende / Fehler / Steuerung</text>
+<path class="edge" d="M760.0 1225H1165V500H760.0"/>
+<text x="1160" y="862.5" text-anchor="end" class="label">Weitere Aktionen</text>
+<text text-anchor="middle" font-size="16"><tspan x="600" y="204">Konfiguration und gespeicherte</tspan><tspan x="600" y="226">Queues laden</tspan></text>
+<rect x="440.0" y="312.0" width="320" height="86" rx="12" fill="white" stroke="#9bb1b9"/>
+<text text-anchor="middle" font-size="16"><tspan x="600" y="349">Discord-Bot und Webdashboard</tspan><tspan x="600" y="371">starten</tspan></text>
+<rect x="440.0" y="457.0" width="320" height="86" rx="12" fill="white" stroke="#9bb1b9"/>
+<text text-anchor="middle" font-size="16"><tspan x="600" y="505">Slash-Befehl oder Dashboard-Aktion</tspan></text>
+<path d="M600 595.0L760.0 645L600 695.0L440.0 645Z" fill="#fff4da" stroke="#ba974e"/>
+<text text-anchor="middle" font-size="16"><tspan x="600" y="639">Identität, Server- und</tspan><tspan x="600" y="661">Kanalzugriff gültig?</tspan></text>
+<rect x="70.0" y="747.0" width="320" height="86" rx="12" fill="white" stroke="#9bb1b9"/>
+<text text-anchor="middle" font-size="16"><tspan x="230" y="784">Zugriff ablehnen und Fehler</tspan><tspan x="230" y="806">anzeigen</tspan></text>
+<rect x="810.0" y="747.0" width="320" height="86" rx="12" fill="white" stroke="#9bb1b9"/>
+<text text-anchor="middle" font-size="16"><tspan x="970" y="784">Quelle prüfen und Titel zur Guild-</tspan><tspan x="970" y="806">Queue hinzufügen</tspan></text>
+<path d="M970 885.0L1130.0 935L970 985.0L810.0 935Z" fill="#fff4da" stroke="#ba974e"/>
+<text text-anchor="middle" font-size="16"><tspan x="970" y="940">Sprachverbindung aktiv?</tspan></text>
+<rect x="70.0" y="1037.0" width="320" height="86" rx="12" fill="white" stroke="#9bb1b9"/>
+<text text-anchor="middle" font-size="16"><tspan x="230" y="1074">Queue speichern und auf Join /</tspan><tspan x="230" y="1096">Play warten</tspan></text>
+<rect x="810.0" y="1037.0" width="320" height="86" rx="12" fill="white" stroke="#9bb1b9"/>
+<text text-anchor="middle" font-size="16"><tspan x="970" y="1074">Audio mit yt-dlp / FFmpeg</tspan><tspan x="970" y="1096">aufbereiten und senden</tspan></text>
+<rect x="440.0" y="1182.0" width="320" height="86" rx="12" fill="white" stroke="#9bb1b9"/>
+<text text-anchor="middle" font-size="16"><tspan x="600" y="1219">Queue aktualisieren und Dashboard</tspan><tspan x="600" y="1241">informieren</tspan></text>
+<text x="60" y="1355" font-size="14">Vereinfachte Darstellung · Details und Grenzen in der README · Stand: 10.12.2026</text><text x="60" y="1385" font-size="13">Abgerundet = Start / Status · Rechteck = Verarbeitung · Raute = Entscheidung</text></svg>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="{{DEFAULT_LANGUAGE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>{{APP_NAME}} — Music Queue</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/app.js">
+</script>
+</head>
+<body>
+<a class="skip-link" href="#music-main" data-i18n="skip-content">Skip to music</a>
+<div class="language-switch">
+<button id="language" type="button" title="Switch language" aria-label="Switch language">
+<svg class="flag flag-de" viewBox="0 0 30 20" aria-hidden="true">
+<path fill="#000" d="M0 0h30v7H0z"/>
+<path fill="#dd0000" d="M0 7h30v7H0z"/>
+<path fill="#ffce00" d="M0 14h30v6H0z"/>
+</svg>
+<svg class="flag flag-en" viewBox="0 0 60 40" aria-hidden="true">
+<path fill="#012169" d="M0 0h60v40H0z"/>
+<path stroke="#fff" stroke-width="9" d="m0 0 60 40M60 0 0 40"/>
+<path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/>
+<path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/>
+<path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/>
+</svg>
+</button>
+</div>
+<div id="login-view" class="login-shell">
+<div class="login-art">
+<div class="brand">
+{{BRAND_MARK}} <span class="brand-name">{{APP_NAME}}</span></div>
+<div class="record">
+<div class="record-label">{{APP_SHORT_NAME}}<br>
+<small>ON REPEAT</small>
+</div>
+</div>
+<h1 data-i18n="tagline">Good music.<br>Great company.</h1>
+<p data-i18n="subtitle">Your server. Your sound.</p>
+</div>
+<div class="login-form">
+<p class="login-motto">{{APP_MOTTO}}</p>
+<span class="eyebrow" data-i18n="musicroom">YOUR MUSIC ROOM</span>
+<h2 data-i18n="welcome">Welcome back.</h2>
+<p data-i18n="discord-login-help">Choose an account to sign in. Discord server access requires a linked Discord account.</p>
+<a id="discord-login" class="primary discord-login" href="/auth/discord" data-i18n="discord-login">Sign in with Discord</a>
+<div class="social-login">
+<a id="github-login" class="ghost" data-auth-provider="github" aria-disabled="true" data-i18n="login-github">Sign in with GitHub</a>
+<a id="google-login" class="ghost" data-auth-provider="google" aria-disabled="true" data-i18n="login-google">Sign in with Google</a>
+</div>
+<p id="provider-note" class="login-note" data-i18n="providers-unavailable">Additional providers are being configured.</p>
+<p class="login-note" data-i18n="no-password">No access code. No separate password.</p>
+<p id="login-error" role="alert">
+</p>
+<small data-i18n="selfhosted">Self-hosted on your server.</small>
+<nav class="login-info" aria-label="Information"><a href="/privacy" data-i18n="privacy">Privacy</a><a href="/terms" data-i18n="terms">Terms</a></nav>
+</div>
+</div>
+<div id="app" class="app" hidden>
+<aside>
+<div class="brand">
+{{BRAND_MARK}} <span class="brand-name">{{APP_NAME}}</span></div>
+<nav class="main-nav" aria-label="Music">
+<button type="button" class="nav-button" data-view="home" aria-pressed="true">
+<span class="nav-icon" aria-hidden="true">⌂</span>
+<span data-i18n="home">Home</span>
+</button>
+<button type="button" class="nav-button" data-view="queue" aria-pressed="false">
+<span class="nav-icon" aria-hidden="true">≡</span>
+<span data-i18n="queue">Queue</span>
+</button>
+<button type="button" class="nav-button" data-view="library" aria-pressed="false">
+<span class="nav-icon" aria-hidden="true">▤</span>
+<span data-i18n="library">Your library</span>
+</button>
+</nav>
+<div class="sidebar-label" data-i18n="listening-on">LISTENING ON</div>
+<label class="sr-only" for="guild">Discord server</label>
+<select id="guild">
+<option value="" data-i18n="noserver">No server yet</option>
+</select>
+<div class="library-heading">
+<span data-i18n="playlists">My playlists</span>
+<button type="button" id="open-library" class="library-new" aria-label="Open library" data-i18n-aria-label="library">+</button>
+</div>
+<div id="library-shortcuts" class="library-shortcuts">
+</div>
+<details class="sidebar-note">
+<summary data-i18n="how">HOW IT WORKS</summary>
+<h3 data-i18n="one-link">One link. Your next track.</h3>
+<p data-i18n="discord-help">Join a voice channel in Discord and use /play link.</p>
+<p data-i18n="web-help">Then add more music right here.</p>
+</details>
+<div class="user-panel">
+<div id="account-avatar" class="account-avatar" aria-hidden="true">♫</div>
+<span id="account-name">
+</span>
+<details id="account-logins" class="account-logins">
+<summary data-i18n="account-logins">Account logins</summary>
+<p id="account-login-status"></p>
+<p id="account-linked-status"></p>
+<a id="account-discord-login" href="/auth/discord" data-i18n="connect-discord">Connect Discord</a>
+<a data-auth-provider="github" aria-disabled="true" data-i18n="link-github">Link GitHub</a>
+<a data-auth-provider="google" aria-disabled="true" data-i18n="link-google">Link Google</a>
+<small id="account-link-help" data-i18n="link-help">Sign in with Discord first to link another login to its rooms and playlists.</small>
+</details>
+<button id="logout" class="ghost" data-i18n="sign-out">Sign out</button>
+</div>
+</aside>
+<main id="music-main" tabindex="-1">
+<header>
+<div>
+<h1 id="page-title" data-i18n="home-title">Your music. Together.</h1>
+<p id="page-description" class="header-description" data-i18n="home-description">A soundtrack for your server.</p>
+</div>
+<span id="connection" class="connection" data-i18n="offline">Bot not connected</span>
+</header>
+<section id="room-onboarding" class="room-onboarding" hidden aria-labelledby="onboarding-title">
+<div>
+<span class="eyebrow" data-i18n="musicroom">YOUR MUSIC ROOM</span>
+<h2 id="onboarding-title" data-i18n="onboarding-title">Find your sound. Connect your room.</h2>
+<p id="room-onboarding-help">
+</p>
+</div>
+<a id="onboarding-discord" class="primary" href="/auth/discord" data-i18n="connect-discord">Connect Discord</a>
+</section>
+<section class="room-overview" aria-labelledby="room-name">
+<div class="room-intro">
+<span class="eyebrow" data-i18n="room-heading">Your listening room</span>
+<h2 id="room-name">Choose a server to get started</h2>
+<p id="room-help">
+</p>
+</div>
+<div class="room-summary">
+<span data-i18n="up-next">Up next</span>
+<strong id="room-queue-count">0</strong>
+<small id="room-queue-duration">
+</small>
+</div>
+</section>
+<div id="sync-banner" class="sync-banner" hidden role="status">
+<p data-i18n="sync-lost">Connection interrupted. Showing the last received state; controls are paused until reconnecting.</p>
+<button id="sync-retry" type="button" class="ghost" data-i18n="retry">Try again</button>
+</div>
+<div class="listening-area" data-pages="home queue">
+<section class="now-playing">
+<div id="cover" class="cover">
+<div class="cover-symbol">{{APP_SHORT_NAME}}<span>{{APP_NAME}}</span>
+</div>
+</div>
+<div class="now-meta">
+<span class="eyebrow" data-i18n="now">NOW PLAYING</span>
+<h2 id="title">Your next great track is waiting.</h2>
+<p id="artist" data-i18n="start-help">Use /play in Discord to get started.</p>
+<div class="channel-label" id="channel" data-i18n="nochannel">No voice channel connected</div>
+</div>
+</section>
+</div>
+<form id="add" class="add" data-pages="home queue">
+<div>
+<label for="link" data-i18n="next-question">What are we listening to next?</label>
+<p data-i18n="sources">Apple Music · Spotify · YouTube · SoundCloud · Audio links</p>
+</div>
+<div class="add-input">
+<input id="link" type="url" placeholder="Paste an Apple Music, Spotify or YouTube link" data-i18n-placeholder="paste-music-link" required aria-label="Music link" data-i18n-aria-label="music-link">
+<button class="primary" data-i18n="add">Add to queue</button>
+</div>
+</form>
+<section class="music-search" data-pages="home" aria-labelledby="search-title">
+<h2 id="search-title" data-i18n="music-search">Search music</h2>
+<form id="music-search" class="add-input">
+<label class="sr-only" for="search-query" data-i18n="search-placeholder">Search songs or artists</label>
+<input id="search-query" type="search" minlength="2" maxlength="150" required placeholder="Search songs or artists" data-i18n-placeholder="search-placeholder">
+<button id="search-submit" class="primary" data-i18n="search">Search</button>
+</form>
+<p id="search-status" role="status" aria-live="polite">
+</p>
+<div id="search-results" class="suggestion-grid">
+</div>
+</section>
+<p id="notice" class="notice" role="status" aria-live="polite">
+</p>
+
+<div id="invite-wrap" class="invite" hidden>
+<span data-i18n="invite-help">Your bot is ready. Invite it to your Discord server.</span>
+<a id="invite" class="primary" target="_blank" rel="noopener noreferrer" data-i18n="invite">Invite bot</a>
+</div>
+<section id="teamspeak-link" class="link-panel" hidden>
+<h2 data-i18n="ts-connect">Connect your TeamSpeak account</h2>
+<p data-i18n="ts-link-help">Link your TS identity once. Your existing TeamSpeak permissions still apply.</p>
+<button id="teamspeak-link-start" class="ghost" data-i18n="ts-link-start">Create linking code</button>
+<p id="teamspeak-link-command">
+</p>
+</section>
+<section id="discovery" class="suggestions discovery" data-pages="home" aria-labelledby="discovery-title">
+<div class="section-heading">
+<div>
+<h2 id="discovery-title" data-i18n="discover">Discover music</h2>
+</div>
+<div class="discovery-controls">
+<label class="sr-only" for="discovery-genre" data-i18n="discover-genre">Music style</label>
+<select id="discovery-genre">
+<option value="mix" data-i18n="discover-mix">For you to explore</option>
+<option value="pop" data-i18n="discover-pop">Pop</option>
+<option value="rock" data-i18n="discover-rock">Rock</option>
+<option value="electronic" data-i18n="discover-electronic">Electronic</option>
+<option value="lofi" data-i18n="discover-lofi">Lo-fi</option>
+</select>
+<button id="discovery-retry" type="button" class="ghost" data-i18n="retry">Try again</button>
+</div>
+</div>
+<p data-i18n="discover-help">Songs to get you started, loaded automatically. Add a track or explore a different style.</p>
+<p id="discovery-status" class="suggestions-status" role="status" aria-live="polite">
+</p>
+<div id="discovery-tracks" class="suggestion-grid">
+</div>
+</section>
+<section id="suggestions" class="suggestions" data-pages="home" aria-labelledby="suggestions-title">
+<div class="section-heading">
+<div>
+<h2 id="suggestions-title" data-i18n="suggestions">Suggestions</h2>
+</div>
+<button id="suggestions-retry" class="ghost" data-i18n="retry" hidden>Try again</button>
+</div>
+<p id="suggestions-status" class="suggestions-status" role="status" aria-live="polite">
+</p>
+<div id="suggestion-tracks" class="suggestion-grid">
+</div>
+</section>
+<section class="queue" data-pages="home queue">
+<div class="section-heading">
+<div>
+<h2 data-i18n="up-next">Up next</h2>
+<span id="queue-count">0 tracks</span>
+</div>
+<button id="shuffle" class="ghost" title="Shuffle queue" data-i18n-title="shuffle" data-i18n="shuffle">⇄ Shuffle</button>
+</div>
+<div class="table-heading">
+<span>#</span>
+<span data-i18n="title">TITLE</span>
+<span data-i18n="added-by">ADDED BY</span>
+<span data-i18n="duration">DURATION</span>
+<span>
+</span>
+</div>
+<div id="tracks">
+</div>
+<div id="empty" class="empty">
+<div class="empty-icon">♫</div>
+<h3 data-i18n="empty-title">Make room for your sound.</h3>
+<p id="empty-help" data-i18n="empty-help">Add a music link. Tracks play in order in your Discord voice channel.</p>
+</div>
+</section>
+<section id="playlists" class="playlists" data-pages="library" hidden aria-labelledby="playlists-title">
+<div class="section-heading">
+<div>
+<h2 id="playlists-title" data-i18n="playlists">My playlists</h2>
+</div>
+</div>
+<p class="playlist-help" data-i18n="playlist-help">Saved to your signed-in account.</p>
+<div id="playlist-cards" class="playlist-card-grid">
+</div>
+<details class="playlist-create-panel">
+<summary data-i18n="playlist-create-new">Create a playlist</summary>
+<form id="playlist-create" class="playlist-create">
+<label class="sr-only" for="playlist-name" data-i18n="playlist-name">Playlist name</label>
+<input id="playlist-name" maxlength="80" required placeholder="Playlist name" data-i18n-placeholder="playlist-name">
+<button class="primary" data-i18n="playlist-create">Create</button>
+<button type="button" id="playlist-save-queue" class="ghost" data-i18n="playlist-save-queue">Save current queue</button>
+</form>
+</details>
+<div class="playlist-toolbar">
+<label class="sr-only" for="playlist-select" data-i18n="playlists">My playlists</label>
+<select id="playlist-select">
+</select>
+<button id="playlist-enqueue" class="primary" data-i18n="playlist-enqueue">Add playlist to queue</button>
+<button id="playlist-rename" class="ghost" data-i18n="playlist-rename">Rename</button>
+<button id="playlist-delete" class="ghost" data-i18n="playlist-delete">Delete</button>
+</div>
+<form id="playlist-add" class="playlist-add">
+<label class="sr-only" for="playlist-link" data-i18n="music-link">Music link</label>
+<input id="playlist-link" type="url" required placeholder="https://…">
+<button class="ghost" data-i18n="playlist-add">Save link</button>
+<button type="button" id="playlist-save-current" class="ghost" data-i18n="playlist-save-current">Save playing track</button>
+</form>
+<div id="playlist-tracks">
+</div>
+<p id="playlist-status" class="playlist-help" role="status" aria-live="polite">
+</p>
+</section>
+
+</main>
+<footer class="player">
+<div class="player-track">
+<div id="mini-cover" class="mini-cover">♫</div>
+<div>
+<strong id="mini-title" data-i18n="nothing">Nothing playing yet</strong>
+<span id="mini-artist" data-i18n="ready-room">Your music room is ready.</span>
+</div>
+</div>
+<div class="player-center">
+<div class="player-buttons">
+<button id="stop" title="Stop and clear queue" data-i18n-title="stop" aria-label="Stop and clear queue" data-i18n-aria-label="stop">■</button>
+<button id="toggle" class="play-button" title="Pause or resume playback" data-i18n-title="toggle" aria-label="Pause or resume playback" data-i18n-aria-label="toggle" data-paused="true">
+</button>
+<button id="skip" title="Next track" data-i18n-title="skip" aria-label="Next track" data-i18n-aria-label="skip">⏭</button>
+</div>
+<div class="progress-row">
+<span id="elapsed">0:00</span>
+<progress id="progress" value="0" max="100" aria-label="Track progress" data-i18n-aria-label="progress">
+</progress>
+<span id="duration">0:00</span>
+</div>
+</div>
+<div class="player-end">
+<span id="player-status" data-i18n="ready">Ready</span>
+<button id="leave" class="ghost" title="Disconnect" data-i18n-title="disconnect" data-i18n="disconnect">Disconnect</button>
+</div>
+</footer>
+</div>
+</body>
+</html>
