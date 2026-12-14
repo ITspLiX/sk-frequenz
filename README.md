@@ -1,4 +1,8 @@
-# sK Frequenz
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="sK Frequenz – self-hosted music dashboard and Discord bot with shared queues, random discovery and private playlists" width="100%">
+</p>
+
+<p align="center"><a href="#what-it-does">What it does</a> · <a href="#quick-start">Quick start</a> · <a href="#make-it-yours">Make it yours</a> · <a href="#development-and-tests">Development</a> · <a href="#contributing-and-license">Contributing</a></p>
 
 A customizable, self-hosted music dashboard and Discord bot. Discover songs, manage shared queues and keep private playlists. Sign in with Discord, GitHub or Google. Optional TeamSpeak bridge support is included for a compatible existing bot.
 
